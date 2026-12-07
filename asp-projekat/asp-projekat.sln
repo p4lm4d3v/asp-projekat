@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36804.6 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "asp-projekat", "asp-projekat\asp-projekat.vcxproj", "{8C85EB9B-7E1F-4339-BB9B-E893872265C3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Debug|x64.ActiveCfg = Debug|x64
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Debug|x64.Build.0 = Debug|x64
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Debug|x86.ActiveCfg = Debug|Win32
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Debug|x86.Build.0 = Debug|Win32
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Release|x64.ActiveCfg = Release|x64
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Release|x64.Build.0 = Release|x64
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Release|x86.ActiveCfg = Release|Win32
+		{8C85EB9B-7E1F-4339-BB9B-E893872265C3}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D52044E0-19D7-40CC-BF9C-3B970439B195}
+	EndGlobalSection
+EndGlobal
