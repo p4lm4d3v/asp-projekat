@@ -4,6 +4,7 @@
 
 #include "tests/LCGTest.h"
 #include "ITest.h"
+#include "tests/InputChoiceEnumTest.h"
 
 using std::cout;
 using std::endl;
@@ -13,10 +14,16 @@ using std::size;
 void Tests::run()
 {
     ITest* tests[] = {
-        new LCGTest()
+        new LCGTest(),
+        new InputChoiceEnumTest()
     };
+    constexpr int module_count = size(tests);
+    int test_count = 0;
+    for (const auto test : tests) {
+        test_count += test->get_count();
+    }
 
-    cout << "Running " << size(tests) << " test module(s)..." << endl;
+    cout << "Running " << test_count << " test(s) inside of " << module_count << " test module(s)..." << endl;
 
     for (auto & test : tests) {
         test->run();
