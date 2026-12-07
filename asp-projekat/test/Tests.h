@@ -3,6 +3,6 @@
 class Tests
 {
 public:
-	static void run();
+    static void run();
 };
 
