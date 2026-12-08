@@ -2,6 +2,8 @@
 
 #include <cassert>
 #include <iostream>
+
+#include "util/Util.h"
 using std::cout, std::endl;
 
 #include "../../game/Game.h"
@@ -11,7 +13,7 @@ void InputChoiceEnumTest::run() const {
 
     parse_input_choice1();
 
-    cout << " + All tests inside of InputChoiceEnumTest passed..." << endl;
+    Util::print_green(" + All tests inside of InputChoiceEnumTest passed...");
 }
 
 void InputChoiceEnumTest::parse_input_choice1() {

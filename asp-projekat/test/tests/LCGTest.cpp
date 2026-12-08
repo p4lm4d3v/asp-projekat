@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include "../../lcg/LCG.h"
+#include "util/Util.h"
 
 using std::cout;
 using std::endl;
@@ -38,7 +39,7 @@ void LCGTest::run() const
     next_range3();
     next_range4();
 
-    cout << " + All tests inside of LCGTest passed..." << endl;
+    Util::print_green(" + All tests inside of LCGTest passed...");
 }
 
 // Checks the first 3 numbers after the seed to see

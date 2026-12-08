@@ -8,8 +8,8 @@ using std::cout, std::endl, std::cin;
 
 
 int main() {
-    Tests::run();
-    cout << endl;
+    // Tests::run();
+    // cout << endl;
 
     Game game{};
     game.run();
@@ -30,7 +30,8 @@ int main() {
                 break;
             case InputChoice::Analyze: cout << "Analyze" << endl;
                 break;
-            case InputChoice::None: cout << "Error, try again." << endl;
+            case InputChoice::None:
+                break;
         }
 
         if (choice != InputChoice::Exit && choice != InputChoice::None)
@@ -38,5 +39,5 @@ int main() {
         Game::clear_console();
     }
 
-    return 0;   
+    return 0;
 }

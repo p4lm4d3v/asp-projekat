@@ -5,6 +5,7 @@
 #include "tests/LCGTest.h"
 #include "ITest.h"
 #include "tests/InputChoiceEnumTest.h"
+#include "util/Util.h"
 
 using std::cout;
 using std::endl;
@@ -30,5 +31,5 @@ void Tests::run()
         delete test;
     }
 
-    cout << " + All tests passed!" << endl;
+    Util::print_green(" + All tests passed!");
 }
