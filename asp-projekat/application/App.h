@@ -2,13 +2,14 @@
 
 
 
-class Game {
+class App {
     static bool running;
 
 public:
-    Game() = delete;
+    App() = delete;
 
     static bool is_running();
-    static void run();
+    static void start();
     static void stop();
+    static void run();
 };

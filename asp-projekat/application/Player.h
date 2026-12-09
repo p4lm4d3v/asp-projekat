@@ -1,7 +1,9 @@
 #pragma once
+#include <cstdint>
+
 #include "util/IVec2.h"
 
-enum PlayerAction {
+enum class PlayerAction {
     Up, Down, Right, Left, Stay,
 };
 
@@ -21,8 +23,8 @@ public:
 
     IVec2 get_pos() const { return this->pos; };
 
-    void set_x(const int x) { this->pos.x = x; };
-    void set_y(const int y) { this->pos.y = y; };
+    void set_x(const uint64_t x) { this->pos.x = x; };
+    void set_y(const uint64_t y) { this->pos.y = y; };
 
     void move_up() { this->pos.y--; };
     void move_down() { this->pos.y++; };

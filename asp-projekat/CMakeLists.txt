@@ -11,20 +11,22 @@ add_executable(asp_projekat main.cpp
         test/Tests.cpp
         test/Tests.h
         test/ITest.h
-        game/GameState.cpp
-        game/GameState.h
-        game/Player.cpp
-        game/Player.h
+        application/GameState.cpp
+        application/GameState.h
+        application/Player.cpp
+        application/Player.h
         util/IVec2.h
-        game/Game.cpp
-        game/Game.h
+        application/App.cpp
+        application/App.h
         util/Util.cpp
         util/Util.h
         util/Util.h
-        game/main-menu/MainMenu.cpp
-        game/main-menu/MainMenu.h
-        game/play-menu/PlayMenu.cpp
-        game/play-menu/PlayMenu.h
+        application/main-menu/MainMenu.cpp
+        application/main-menu/MainMenu.h
+        application/play-menu/PlayMenu.cpp
+        application/play-menu/PlayMenu.h
+        application/Game.cpp
+        application/Game.h
 )
 
 target_include_directories(asp_projekat PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

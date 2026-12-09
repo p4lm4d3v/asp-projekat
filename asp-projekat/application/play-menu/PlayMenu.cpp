@@ -5,7 +5,7 @@
 #include <limits>
 #include <pstl/execution_defs.h>
 
-#include "game/Game.h"
+#include "application/App.h"
 #include "lcg/LCG.h"
 #include "util/Util.h"
 
@@ -22,19 +22,19 @@ void PlayMenu::print() {
 }
 
 
-GameParameters PlayMenu::get_input() {
+GameParams PlayMenu::get_input() {
     const auto option = static_cast<PlayMenuOption>(
         Util::take_numeric_input<int>("Izbor: ", 0, 2)
     );
 
     if (option == PlayMenuOption::Exit) {
-        Game::stop();
-        return GameParameters{};
+        App::stop();
+        return GameParams{};
     }
 
     const bool console = option == PlayMenuOption::ConsoleInput;
 
-    GameParameters params{};
+    GameParams params{};
 
     cout << endl;
     Util::empty_console();

@@ -14,7 +14,7 @@ public:
 
     static void clear_console();
 
-    static void pause_console();
+    static void pause_console(const char *text);
 
     static void empty_console();
 

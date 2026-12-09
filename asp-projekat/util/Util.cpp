@@ -35,8 +35,8 @@ void Util::clear_console() {
 #endif
 }
 
-void Util::pause_console() {
-    cout << "Kliknite bilo koje dugme da nastavite...";
+void Util::pause_console(const char* text = "Kliknite bilo koje dugme da nastavite...") {
+    cout << text;
     std::cin.get();
 }
 
