@@ -1,6 +1,10 @@
+#include <filesystem>
 #include <iostream>
 
 #include "game/Game.h"
+#include "game/main-menu/MainMenu.h"
+#include "game/play-menu/PlayMenu.h"
+#include "util/Util.h"
 
 using std::cout, std::endl, std::cin;
 
@@ -8,35 +12,53 @@ using std::cout, std::endl, std::cin;
 
 
 int main() {
-    // Tests::run();
-    // cout << endl;
+    Tests::run();
+    cout << endl;
 
-    Game game{};
-    game.run();
+    Game::run();
 
-    while (game.is_running()) {
-        Game::print_menu();
-        const InputChoice choice = Game::get_menu_input();
-        switch (choice) {
-            case InputChoice::Exit: game.stop();
+    while (Game::is_running()) {
+        MainMenu::print();
+        const auto option = static_cast<MainMenuOption>(
+            Util::take_numeric_input<int>("Izbor: ", 0, 5)
+        );
+        switch (option) {
+            case MainMenuOption::Exit: {
+                Game::stop();
                 break;
-            case InputChoice::Play: cout << "Play" << endl;
+            }
+            case MainMenuOption::Play: {
+                PlayMenu::print();
+                try {
+                    const GameParameters params = PlayMenu::get_input();
+                    params.print();
+                } catch (const std::runtime_error &e) {
+                    Util::print_red(e.what());
+                }
+
+                Util::pause_console();
                 break;
-            case InputChoice::Save: cout << "Save" << endl;
+            }
+            case MainMenuOption::Save: {
+                cout << "Save" << endl;
                 break;
-            case InputChoice::Load: cout << "Load" << endl;
+            }
+            case MainMenuOption::Load: {
+                cout << "Load" << endl;
                 break;
-            case InputChoice::ContinueRewind: cout << "ContinueRewind" << endl;
+            }
+            case MainMenuOption::ContinueRewind: {
+                cout << "ContinueRewind" << endl;
                 break;
-            case InputChoice::Analyze: cout << "Analyze" << endl;
+            }
+            case MainMenuOption::Analyze: {
+                cout << "Analyze" << endl;
                 break;
-            case InputChoice::None:
+            }
+            case MainMenuOption::None:
                 break;
         }
-
-        if (choice != InputChoice::Exit && choice != InputChoice::None)
-            Game::pause_console();
-        Game::clear_console();
+        Util::clear_console();
     }
 
     return 0;

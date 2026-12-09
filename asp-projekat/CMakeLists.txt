@@ -18,11 +18,13 @@ add_executable(asp_projekat main.cpp
         util/IVec2.h
         game/Game.cpp
         game/Game.h
-        test/tests/InputChoiceEnumTest.cpp
-        test/tests/InputChoiceEnumTest.h
         util/Util.cpp
         util/Util.h
         util/Util.h
+        game/main-menu/MainMenu.cpp
+        game/main-menu/MainMenu.h
+        game/play-menu/PlayMenu.cpp
+        game/play-menu/PlayMenu.h
 )
 
 target_include_directories(asp_projekat PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

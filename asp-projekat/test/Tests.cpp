@@ -4,7 +4,6 @@
 
 #include "tests/LCGTest.h"
 #include "ITest.h"
-#include "tests/InputChoiceEnumTest.h"
 #include "util/Util.h"
 
 using std::cout;
@@ -16,7 +15,6 @@ void Tests::run()
 {
     ITest* tests[] = {
         new LCGTest(),
-        new InputChoiceEnumTest()
     };
     constexpr int module_count = size(tests);
     int test_count = 0;
