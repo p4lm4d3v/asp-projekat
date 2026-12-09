@@ -15,7 +15,7 @@ public:
     static constexpr uint64_t MIN_SEED = 0;
     static constexpr uint64_t MAX_SEED = LCG::M - 1; // 2^31 - 1
 
-    LCG(const uint64_t seed) : x(seed) {};
+    explicit LCG(const uint64_t seed) : x(seed) {};
 
     uint64_t next_int();
     double next_double();

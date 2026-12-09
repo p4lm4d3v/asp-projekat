@@ -45,9 +45,9 @@ GameParams PlayMenu::get_input() {
         input_file >> params.frame_count;
         input_file >> params.game_generator_seed;
         input_file >> params.player_generator_seed;
-        input_file >> params.repeat_action_probability;
-        input_file >> params.deactivation_probability;
-        input_file >> params.action_probability;
+        input_file >> params.probabilities.repeat_action_probability;
+        input_file >> params.probabilities.deactivation_probability;
+        input_file >> params.probabilities.activation_probability;
         input_file >> params.starting_frame;
         input_file >> params.ending_frame;
     } else {
@@ -69,13 +69,13 @@ GameParams PlayMenu::get_input() {
 
         cout << endl;
 
-        params.repeat_action_probability = Util::take_numeric_input<double>(
+        params.probabilities.repeat_action_probability = Util::take_numeric_input<double>(
             "Verovatnoca ponavljanja akcije (p): ", 0.0, 1.0
         );
-        params.deactivation_probability = Util::take_numeric_input<double>(
+        params.probabilities.deactivation_probability = Util::take_numeric_input<double>(
             "Verovatnoca deaktivacije (a): ", 0.0, 1.0
         );
-        params.action_probability = Util::take_numeric_input<double>(
+        params.probabilities.activation_probability = Util::take_numeric_input<double>(
             "Verovatnoca akcije (b): ", 0.0, 1.0
         );
 

@@ -15,8 +15,8 @@ int main() {
     Tests::run();
     cout << endl;
 
-    App::start();
-    App::run();
+    // App::start();
+    // App::run();
 
     return 0;
 }

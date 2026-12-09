@@ -3,7 +3,7 @@
 #include <iostream>
 #include <limits>
 
-#include "Game.h"
+#include "game/Game.h"
 #include "main-menu/MainMenu.h"
 #include "play-menu/PlayMenu.h"
 #include "util/Util.h"
@@ -24,9 +24,9 @@ void App::stop() {
 }
 
 void App::run() {
-    auto *game = new Game();
-
     while (App::is_running()) {
+        Game *game = nullptr;
+
         MainMenu::print();
         const auto option = static_cast<MainMenuOption>(
             Util::take_numeric_input<int>("Izbor: ", 0, 5)
@@ -41,6 +41,10 @@ void App::run() {
                 PlayMenu::print();
 
                 const GameParams params = PlayMenu::get_input();
+                // ReSharper disable once CppDFAConstantConditions
+                if (game == nullptr) {
+                    game = new Game(params.player_generator_seed, params.game_generator_seed);
+                }
                 game->set_params(params);
                 game->simulate();
 

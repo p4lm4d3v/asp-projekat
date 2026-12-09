@@ -1,0 +1,47 @@
+#pragma once
+#include <cstdint>
+
+#include "GameTypes.h"
+#include "lcg/LCG.h"
+#include "util/IVec2.h"
+
+
+
+class Player {
+    IVec2 pos;
+    uint64_t coins;
+    bool active;
+    PlayerAction prev_action;
+    LCG rng;
+
+public:
+    explicit Player(const uint64_t seed)
+        : pos(IVec2(0, 0)),
+          coins(0),
+          active(false),
+          prev_action(PlayerAction::Stay),
+          rng(seed) {
+    };
+
+    IVec2 get_pos() const { return pos; };
+    bool is_active() const { return active; };
+    PlayerAction get_prev_action() const { return prev_action; };
+    uint64_t get_coins() const { return coins; };
+
+    void set_x(const uint64_t x) { pos.x = x; };
+    void set_y(const uint64_t y) { pos.y = y; };
+
+    void move_up() { pos.y--; };
+    void move_down() { pos.y++; };
+    void move_right() { pos.x++; };
+    void move_left() { pos.x--; };
+
+    void record_action(const PlayerAction& action);
+
+    PlayerAction generate_action(const GameProbabilities& probabilities);
+};
+
+
+
+
+

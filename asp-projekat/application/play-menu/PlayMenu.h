@@ -1,7 +1,7 @@
 #pragma once
 
 #include <iostream>
-#include "application/Game.h"
+#include "../game/Game.h"
 using std::cout, std::endl;
 
 enum class PlayMenuOption {
