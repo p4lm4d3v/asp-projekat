@@ -15,21 +15,37 @@ struct GameParams {
 };
 
 class Game {
-    GameParams params{};
+    GameParams params_{};
     GameState state;
+
+    PlayerAction generate_player_action();
+
+    void store_action(const PlayerAction &action, uint64_t frame);
+
+    bool is_action_possible(const PlayerAction &action);
+
+    void move_player(const PlayerAction &action);
+
+    bool is_player_on_coin();
+
+    void collect_coin();
+
+    void spawn_coin();
+
+    void simulate_frame(uint64_t frame);
 
 public:
     Game(const uint64_t player_seed, const uint64_t game_seed)
         : state(player_seed, game_seed) {
     };
 
+    Game(const Game &) = delete;
+
+    Game &operator=(const Game &) = delete;
+
     ~Game() = default;
 
     void set_params(const GameParams &params);
-
-    PlayerAction generate_player_action();
-
-    void simulate_frame();
 
     void simulate();
 };

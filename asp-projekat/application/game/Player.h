@@ -18,7 +18,7 @@ public:
     explicit Player(const uint64_t seed)
         : pos(IVec2(0, 0)),
           coins(0),
-          active(false),
+          active(true),
           prev_action(PlayerAction::Stay),
           rng(seed) {
     };
@@ -37,6 +37,8 @@ public:
     void move_left() { pos.x--; };
 
     void record_action(const PlayerAction& action);
+
+    void add_coin();
 
     PlayerAction generate_action(const GameProbabilities& probabilities);
 };

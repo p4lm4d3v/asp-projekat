@@ -8,6 +8,10 @@ void Player::record_action(const PlayerAction& action) {
     prev_action = action;
 }
 
+void Player::add_coin() {
+    coins++;
+}
+
 PlayerAction Player::generate_action(const GameProbabilities &probabilities) {
     if (active) {
         const double deactivation_roll = rng.next_double();

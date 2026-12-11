@@ -71,6 +71,8 @@ void App::run() {
                 break;
         }
         Util::clear_console();
+        delete game;
     }
+
     cout << "Hvala sto ste koristili ASP - IGRICU, trade mark pending!" << endl;
 }

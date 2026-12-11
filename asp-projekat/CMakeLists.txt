@@ -29,6 +29,7 @@ add_executable(asp_projekat main.cpp
         application/game/Game.h
         test/tests/PlayerTest.cpp
         test/tests/PlayerTest.h
+        application/game/GameTypes.cpp
 )
 
 target_include_directories(asp_projekat PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
