@@ -15,24 +15,26 @@ namespace {
         player.record_action(action);
     }
 
+    void deactivate_player(Player &player) {
+        GameProbabilities probabilities{};
+        probabilities.deactivation_probability = 1.0;
+
+        player.generate_action(probabilities);
+        assert(!player.is_active());
+    }
+
     PlayerAction generate_with_seed(const uint64_t seed) {
         Player player{seed};
 
         GameProbabilities probabilities{};
-        probabilities.activation_probability = 1.0;
         probabilities.deactivation_probability = 0.0;
         probabilities.repeat_action_probability = 0.0;
 
-        // First call activates the player.
-        assert(player.generate_action(probabilities) == PlayerAction::Stay);
-        assert(player.is_active());
-
-        // Second call generates the actual action.
         return player.generate_action(probabilities);
     }
 }
 
-void PlayerTest::run() const  {
+void PlayerTest::run() const {
     cout << "Running " << this->count << " tests inside of PlayerTest..." << endl;
 
     initial_state();
@@ -62,13 +64,14 @@ void PlayerTest::initial_state() {
     assert(player.get_pos().x == 0);
     assert(player.get_pos().y == 0);
     assert(player.get_coins() == 0);
-    assert(!player.is_active());
+    assert(player.is_active());
     assert(player.get_prev_action() == PlayerAction::Stay);
 }
 
-// Activation
+// Activation// Activation
 void PlayerTest::activation() {
     Player player{1234};
+    deactivate_player(player);
 
     GameProbabilities probabilities{};
     probabilities.activation_probability = 1.0;
@@ -77,8 +80,10 @@ void PlayerTest::activation() {
     assert(player.is_active());
 }
 
+// No activation
 void PlayerTest::no_activation() {
     Player player{1234};
+    deactivate_player(player);
 
     GameProbabilities probabilities{};
     probabilities.activation_probability = 0.0;
@@ -87,57 +92,48 @@ void PlayerTest::no_activation() {
     assert(!player.is_active());
 }
 
+// Deactivation
 void PlayerTest::deactivation() {
     Player player{1234};
 
     GameProbabilities probabilities{};
-    probabilities.activation_probability = 1.0;
     probabilities.deactivation_probability = 1.0;
 
-    // Activate.
-    player.generate_action(probabilities);
-    assert(player.is_active());
-
-    // Deactivate.
     player.generate_action(probabilities);
     assert(!player.is_active());
 }
 
+// No deactivation
 void PlayerTest::no_deactivation() {
     Player player{1234};
 
     GameProbabilities probabilities{};
-    probabilities.activation_probability = 1.0;
     probabilities.deactivation_probability = 0.0;
-    probabilities.repeat_action_probability = 0.0;
 
-    // Activate.
-    player.generate_action(probabilities);
-
-    // Attempt deactivation.
     player.generate_action(probabilities);
     assert(player.is_active());
 }
 
 // Action generation
+// Action generation
 void PlayerTest::generate_stay() {
-    assert(generate_with_seed(2) == PlayerAction::Stay);
+    assert(generate_with_seed(1) == PlayerAction::Stay);
 }
 
 void PlayerTest::generate_left() {
-    assert(generate_with_seed(1) == PlayerAction::Left);
+    assert(generate_with_seed(25) == PlayerAction::Left);
 }
 
 void PlayerTest::generate_right() {
-    assert(generate_with_seed(7) == PlayerAction::Right);
+    assert(generate_with_seed(64) == PlayerAction::Right);
 }
 
 void PlayerTest::generate_up() {
-    assert(generate_with_seed(6) == PlayerAction::Up);
+    assert(generate_with_seed(103) == PlayerAction::Up);
 }
 
 void PlayerTest::generate_down() {
-    assert(generate_with_seed(5) == PlayerAction::Down);
+    assert(generate_with_seed(143) == PlayerAction::Down);
 }
 
 // Repeating
@@ -145,17 +141,12 @@ void PlayerTest::repeat_previous_action() {
     Player player{1234};
 
     GameProbabilities probabilities{};
-    probabilities.activation_probability = 1.0;
     probabilities.deactivation_probability = 0.0;
     probabilities.repeat_action_probability = 1.0;
 
     constexpr auto previous_action = PlayerAction::Left;
     record_action(player, previous_action);
 
-    // Activate.
-    player.generate_action(probabilities);
-
-    // Repeat previous action.
     const PlayerAction generated = player.generate_action(probabilities);
     assert(generated == previous_action);
 }
@@ -172,7 +163,7 @@ void PlayerTest::record_actions() {
         PlayerAction::Down
     };
 
-    for (const PlayerAction action: actions) {
+    for (const PlayerAction action : actions) {
         record_action(player, action);
         assert(player.get_prev_action() == action);
     }
