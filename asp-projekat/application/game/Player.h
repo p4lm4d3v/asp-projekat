@@ -23,10 +23,10 @@ public:
           rng(seed) {
     };
 
-    IVec2 get_pos() const { return pos; };
-    bool is_active() const { return active; };
-    PlayerAction get_prev_action() const { return prev_action; };
-    uint64_t get_coins() const { return coins; };
+    [[nodiscard]] IVec2 get_pos() const { return pos; };
+    [[nodiscard]] bool is_active() const { return active; };
+    [[nodiscard]] PlayerAction get_prev_action() const { return prev_action; };
+    [[nodiscard]] uint64_t get_coins() const { return coins; };
 
     void set_x(const uint64_t x) { pos.x = x; };
     void set_y(const uint64_t y) { pos.y = y; };

@@ -10,14 +10,16 @@ class GameState {
     LCG game_rng;
     Coin coin;
     bool coin_exists;
-    char *actions;
-
 
 public:
+    char *actions;
+    ActionStats action_stats;
     GameState(const uint64_t player_seed, const uint64_t game_seed)
         : player(player_seed), game_rng(game_seed), coin(IVec2(0, 0)),
           coin_exists(false),
-          actions(nullptr) {
+          actions(nullptr),
+          // Initialized with the default constructor. All values set to 0.
+          action_stats() {
     };
 
     GameState(const GameState &state) = delete;
@@ -28,9 +30,17 @@ public:
 
     Player &get_player();
 
-    Coin get_coin() const;
+    [[nodiscard]] Coin get_coin() const;
 
-    bool does_coin_exist() const;
+    [[nodiscard]] bool does_coin_exist() const;
+
+    [[nodiscard]] ActionStats get_action_stats() const;
+
+    void increment_up_action();
+    void increment_down_action();
+    void increment_left_action();
+    void increment_right_action();
+    void increment_stay_action();
 
     void init_player_pos(uint64_t size);
 
@@ -42,6 +52,5 @@ public:
 
     void record_action(const PlayerAction &action, uint64_t frame);
 
-    void remove_coin();
-
+    void disable_coin_exists();
 };

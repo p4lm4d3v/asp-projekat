@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include <iosfwd>
 
 
@@ -14,6 +15,8 @@ public:
 
     static void clear_console();
 
+    static void pause_console();
+
     static void pause_console(const char *text);
 
     static void empty_console();
@@ -22,4 +25,10 @@ public:
     static T take_numeric_input(const char *text, T bottom, T top);
 
     static std::ifstream read_filename_and_open();
+
+    static double round_with_precision(double value, uint64_t precision);
+
+    static double percentage_of(double value, double of, uint64_t precision);
+
+    static double percentage_of(uint64_t value, uint64_t of, uint64_t precision);
 };

@@ -4,8 +4,9 @@
 using std::cout, std::endl;
 
 void MainMenu::print() {
-    cout << "================================================" << endl
-            << "                  ASP - IGRICA                  " << endl
+    cout
+            << "================================================" << endl
+            << "                    ASPATRON                    " << endl
             << "================================================" << endl << endl;
 
     cout << "Izaberite jednu od opcija: " << endl

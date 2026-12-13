@@ -1,11 +1,11 @@
 // ReSharper disable CppTooWideScopeInitStatement
 #include "Util.h"
 
-#include <cstdint>
+#include <assert.h>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <limits>
+#include <cmath>
 using std::cout, std::endl;
 
 void Util::_print_color(const char *text, const Color color) {
@@ -35,7 +35,12 @@ void Util::clear_console() {
 #endif
 }
 
-void Util::pause_console(const char* text = "Kliknite bilo koje dugme da nastavite...") {
+void Util::pause_console() {
+    cout << "Kliknite bilo koje dugme da nastavite...";
+    std::cin.get();
+}
+
+void Util::pause_console(const char *text) {
     cout << text;
     std::cin.get();
 }
@@ -46,28 +51,37 @@ void Util::empty_console() {
 }
 
 std::ifstream Util::read_filename_and_open() {
-    constexpr int BUFFER_SIZE = 256;
-    char filename[BUFFER_SIZE];
+    char filename[256];
+    std::cout << "Ime fajla: ";
+    std::cin.getline(filename, 256);
 
-    while (true) {
-        cout << "Ime fajla: ";
+    std::cout << "Filename: [" << filename << "]\n";
 
-        if (!std::cin.getline(filename, BUFFER_SIZE)) {
-            if (std::cin.eof())
-                throw std::runtime_error("Neocekivan kraj ulaza.");
+    std::ifstream file;
+    file.open(filename);
 
-            Util::empty_console();
-            Util::print_red("Predugacko ime fajla, pokusajte ponovo.");
-        }
+    std::cout << "is_open: " << std::boolalpha
+            << file.is_open() << '\n';
 
-        std::ifstream file;
-        file.open(filename);
+    return file;
+}
 
-        if (file.is_open())
-            return file;
+double Util::round_with_precision(const double value, const uint64_t precision) {
+    const double factor = std::pow(10.0, precision);
+    return std::round(value * factor) / factor;
+}
 
-        Util::print_red("Greska pri otvaranju fajla.");
-    }
+double Util::percentage_of(const double value, const double of, const uint64_t precision) {
+    assert(of != 0.0);
+    return Util::round_with_precision(value / of * 100, precision);
+}
+
+double Util::percentage_of(const uint64_t value, const uint64_t of, const uint64_t precision) {
+    return Util::percentage_of(
+        static_cast<double>(value),
+        static_cast<double>(of),
+        precision
+    );
 }
 
 template<typename T>

@@ -34,23 +34,34 @@ GameParams PlayMenu::get_input() {
 
     const bool console = option == PlayMenuOption::ConsoleInput;
 
-    GameParams params{};
-
     cout << endl;
     Util::empty_console();
     if (!console) {
-        std::ifstream input_file = Util::read_filename_and_open();
+        try {
+            std::ifstream file = Util::read_filename_and_open();
 
-        input_file >> params.size;
-        input_file >> params.frame_count;
-        input_file >> params.game_generator_seed;
-        input_file >> params.player_generator_seed;
-        input_file >> params.probabilities.repeat_action_probability;
-        input_file >> params.probabilities.deactivation_probability;
-        input_file >> params.probabilities.activation_probability;
-        input_file >> params.starting_frame;
-        input_file >> params.ending_frame;
+            GameParams params{};
+            params.probabilities = GameProbabilities{};
+
+            file >> params.size;
+            file >> params.frame_count;
+            file >> params.game_generator_seed;
+            file >> params.player_generator_seed;
+            file >> params.probabilities.activation_probability;
+            file >> params.probabilities.deactivation_probability;
+            file >> params.probabilities.repeat_action_probability;
+            file >> params.starting_frame;
+            file >> params.ending_frame;
+
+            return params;
+        } catch (const std::exception &e) {
+            std::cerr << "EXCEPTION: " << e.what() << '\n';
+            throw;
+        }
     } else {
+        GameParams params{};
+        params.probabilities = GameProbabilities{};
+
         params.size = Util::take_numeric_input<int>(
             "Velicina mape (M): ", 2, 10
         );
@@ -85,8 +96,9 @@ GameParams PlayMenu::get_input() {
             "Pocetni frejm (f1): ", 1, params.frame_count
         );
         params.ending_frame = Util::take_numeric_input<uint64_t>(
-            "EndingFrame (f2): ", 1, params.frame_count
+            "Kranji frejm (f2): ", 1, params.frame_count
         );
+
+        return params;
     }
-    return params;
 }
