@@ -17,13 +17,13 @@ add_executable(asp_projekat
         test/tests/PlayerTest.cpp
         test/tests/PlayerTest.h
 
-        application/compression/bit-rw/BitReader.cpp
-        application/compression/bit-rw/BitWriter.cpp
-        application/compression/tree/HNode.cpp
-        application/compression/tree/HTree.cpp
-        application/compression/decoding/Encoder.cpp
-        application/compression/encoding/Decoder.cpp
-        application/compression/FileCompressor.cpp
+        compression/bit-rw/BitReader.cpp
+        compression/bit-rw/BitWriter.cpp
+        compression/tree/HNode.cpp
+        compression/tree/HTree.cpp
+        compression/decoding/Encoder.cpp
+        compression/encoding/Decoder.cpp
+        compression/FileCompressor.cpp
 
         application/game/Game.cpp
         application/game/Game.h

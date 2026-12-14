@@ -1,7 +1,7 @@
 // ReSharper disable CppTooWideScopeInitStatement
 #include "Util.h"
 
-#include <assert.h>
+#include <cassert>
 #include <filesystem>
 #include <fstream>
 #include <iostream>

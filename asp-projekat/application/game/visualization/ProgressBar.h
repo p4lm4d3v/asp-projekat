@@ -2,8 +2,6 @@
 
 #include <cstdint>
 
-#include "util/Util.h"
-
 class ProgressBar {
     static constexpr uint64_t LENGTH = 32;
     static constexpr char EMPTY_CHAR = '.';

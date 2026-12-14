@@ -12,6 +12,9 @@ enum class PlayMenuOption {
 
 class PlayMenu {
 public:
+    // Prints the header text for the PlayMenu
     static void print();
+
+    // Gets the needed input from the user to start a new game
     static GameParams get_input();
 };

@@ -2,6 +2,8 @@
 
 #include <iostream>
 
+#include "util/Util.h"
+
 using std::cout, std::endl;
 
 void ProgressBar::reset() {
@@ -17,7 +19,7 @@ void ProgressBar::step(const uint64_t iteration, const uint64_t frame_count) {
     const auto filled = static_cast<uint64_t>(progress_ratio * LENGTH);
 
     for (uint64_t j = 0; j < LENGTH; ++j)
-        progress[j] = (j < filled) ? FULL_CHAR : EMPTY_CHAR;
+        progress[j] = j < filled ? FULL_CHAR : EMPTY_CHAR;
 
     progress[LENGTH] = '\0';
 }

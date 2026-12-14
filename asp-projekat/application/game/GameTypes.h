@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
+#include "util/IVec2.h"
 
-struct IVec2;
 using Coin = IVec2;
 
 constexpr double SPAWN_COIN_THRESHOLD = 0.05;
@@ -34,4 +34,15 @@ enum class PlayerAction {
     Up, Down, Right, Left, Stay,
 };
 
+struct Keyframe {
+    uint64_t frame;
+    IVec2 player_pos;
+    uint64_t coins;
+    bool coin_exists;
+    Coin coin_pos;
+    uint64_t game_rng_state;
+    PlayerAction last_action;
+};
+
 char action_to_char(const PlayerAction& action);
+PlayerAction char_to_action(char c);

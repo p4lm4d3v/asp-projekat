@@ -15,7 +15,6 @@ void Visualization::reset(const GameParams &params, Game *game) {
 
 void Visualization::display_map() const {
     const auto [px, py] = player_.get_pos();
-    const auto *actions = game_->get_state()->get_actions();
 
     for (uint64_t i = 0; i < params_.size; ++i) {
         for (uint64_t j = 0; j < params_.size; ++j) {

@@ -33,7 +33,7 @@ bool BitWriter::reserve(const Size required) {
         new_capacity *= 2;
     }
 
-    Byte* new_buffer = new Byte[new_capacity];
+    auto* new_buffer = new Byte[new_capacity];
     for (Size i = 0; i < size_; ++i)
         new_buffer[i] = buffer_[i];
 

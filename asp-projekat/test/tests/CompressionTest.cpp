@@ -4,8 +4,8 @@
 #include <cassert>
 #include <iostream>
 
-#include "../../application/compression/decoding/Encoder.h"
-#include "../../application/compression/encoding/Decoding.h"
+#include "../../compression/decoding/Encoder.h"
+#include "../../compression/encoding/Decoding.h"
 #include "util/Util.h"
 
 using std::cout;

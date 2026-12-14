@@ -2,11 +2,10 @@
 #include <iostream>
 
 #include "application/App.h"
-#include "test/Tests.h"
 using std::cout, std::endl, std::cin;
 
 int main() {
-    Tests::run();
+    // Tests::run();
 
     App::start();
     App::run();

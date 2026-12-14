@@ -4,8 +4,11 @@
 #include <iostream>
 using std::cout, std::endl;
 
-
 Player &GameState::get_player() {
+    return this->player;
+}
+
+const Player &GameState::get_player() const {
     return this->player;
 }
 
@@ -19,6 +22,10 @@ bool GameState::does_coin_exist() const {
 
 ActionStats GameState::get_action_stats() const {
     return action_stats;
+}
+
+void GameState::reset_action_stats() {
+    action_stats = ActionStats{};
 }
 
 void GameState::increment_up_action() {
@@ -41,22 +48,31 @@ void GameState::increment_stay_action() {
     action_stats.stay_count++;
 }
 
-
 void GameState::init_player_pos(const uint64_t size) {
     this->player.set_x(size / 2);
     this->player.set_y(size / 2);
 }
 
-void GameState::init_actions(uint64_t frame_count) {
-    // Release and delete old actions if they exist
+void GameState::init_actions(const uint64_t frame_count) {
     delete[] actions;
-    // and then initialize the new array
-    actions = new char[frame_count];
+    actions = frame_count > 0 ? new char[frame_count] : nullptr;
+    actions_capacity = frame_count;
+}
+
+void GameState::resize_actions(const uint64_t old_count, const uint64_t new_count) {
+    char *new_actions = new_count > 0 ? new char[new_count] : nullptr;
+    const uint64_t copy_count = old_count < new_count ? old_count : new_count;
+    for (uint64_t i = 0; i < copy_count; ++i) {
+        new_actions[i] = actions[i];
+    }
+    delete[] actions;
+    actions = new_actions;
+    actions_capacity = new_count;
 }
 
 Coin GameState::generate_coin_pos(const uint64_t size) {
-    const uint64_t y = game_rng.next_range(0, size - 1);
     const uint64_t x = game_rng.next_range(0, size - 1);
+    const uint64_t y = game_rng.next_range(0, size - 1);
     return {x, y};
 }
 
@@ -70,8 +86,7 @@ void GameState::spawn_coin(const uint64_t size) {
     coin_exists = true;
 }
 
-// ReSharper disable once CppMemberFunctionMayBeConst
-void GameState::record_action(const PlayerAction &action, const uint64_t frame) {
+void GameState::record_action(const PlayerAction &action, const uint64_t frame) const {
     actions[frame - 1] = action_to_char(action);
 }
 

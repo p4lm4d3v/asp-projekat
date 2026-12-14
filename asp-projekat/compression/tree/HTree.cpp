@@ -141,7 +141,7 @@ bool HTree::assign_codes() {
 
     while (stack_size > 0) {
         const WalkEntry current = stack[--stack_size];
-        HNode* node = current.node;
+        const HNode* node = current.node;
 
         if (node->is_leaf()) {
             if (current.depth == 0 || current.depth > MAX_HUFFMAN_CODE_BITS)

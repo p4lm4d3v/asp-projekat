@@ -5,8 +5,6 @@
 #include "lcg/LCG.h"
 #include "util/IVec2.h"
 
-
-
 class Player {
     IVec2 pos;
     uint64_t coins;
@@ -30,6 +28,10 @@ public:
 
     void set_x(const uint64_t x) { pos.x = x; };
     void set_y(const uint64_t y) { pos.y = y; };
+    void set_pos(const IVec2 new_pos) { pos = new_pos; };
+    void set_coins(const uint64_t new_coins) { coins = new_coins; };
+    void set_active(const bool is_act) { active = is_act; };
+    void set_seed(const uint64_t new_seed) { rng.set_state(new_seed); };
 
     void move_up() { pos.y--; };
     void move_down() { pos.y++; };
@@ -42,8 +44,3 @@ public:
 
     PlayerAction generate_action(const GameProbabilities& probabilities);
 };
-
-
-
-
-

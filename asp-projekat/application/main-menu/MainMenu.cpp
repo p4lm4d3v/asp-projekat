@@ -5,14 +5,16 @@ using std::cout, std::endl;
 
 void MainMenu::print() {
     cout
-            << "================================================" << endl
+            << "==================================================" << endl
             << "                    ASPATRON                    " << endl
-            << "================================================" << endl << endl;
+            << "==================================================" << endl << endl;
 
     cout << "Izaberite jednu od opcija: " << endl
-            << "	" << "1. Igraj" << endl
-            << "	" << "2. Ucitaj" << endl
-            << "	" << "3. Analiza" << endl
+            << "\t" << "1. Igraj" << endl
+            << "\t" << "2. Sacuvaj" << endl
+            << "\t" << "3. Ucitaj" << endl
+            << "\t" << "4. Premotaj / Nastavi" << endl
+            << "\t" << "5. Analiza" << endl
             << endl
-            << "	" << "0. Izlaz" << endl;
+            << "\t" << "0. Izlaz" << endl;
 }
