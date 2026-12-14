@@ -4,6 +4,7 @@
 
 #include "tests/LCGTest.h"
 #include "ITest.h"
+#include "tests/CompressionTest.h"
 #include "tests/PlayerTest.h"
 #include "util/Util.h"
 
@@ -17,6 +18,7 @@ void Tests::run()
     ITest* tests[] = {
         new LCGTest(),
         new PlayerTest(),
+        new CompressionTest()
     };
     constexpr int module_count = size(tests);
     int test_count = 0;

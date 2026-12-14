@@ -3,7 +3,6 @@
 #include <fstream>
 #include <iostream>
 #include <limits>
-#include <pstl/execution_defs.h>
 
 #include "application/App.h"
 #include "lcg/LCG.h"

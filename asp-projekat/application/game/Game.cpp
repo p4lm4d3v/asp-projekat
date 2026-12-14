@@ -6,6 +6,14 @@
 #include <cmath>
 using std::cout, std::endl;
 
+const GameState * Game::get_state() const {
+    return &state;
+}
+
+const GameParams& Game::get_params() const {
+    return params_;
+}
+
 void Game::set_params(const GameParams &params) {
     // Initialize the params of the Game
     this->params_ = params;

@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-#include "GameTypes.h"
+#include "../GameTypes.h"
 #include "lcg/LCG.h"
 #include "util/IVec2.h"
 

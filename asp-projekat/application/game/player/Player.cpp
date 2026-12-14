@@ -1,7 +1,7 @@
 // ReSharper disable CppTooWideScopeInitStatement
 #include <iostream>
 
-#include "Game.h"
+#include "../Game.h"
 using std::cout, std::endl;
 
 void Player::record_action(const PlayerAction& action) {

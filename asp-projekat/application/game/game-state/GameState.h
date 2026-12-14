@@ -2,18 +2,22 @@
 
 #include <cstdint>
 
-#include "Player.h"
+#include "../player/Player.h"
+#include "../GameTypes.h"
 #include "lcg/LCG.h"
+#include "util/IVec2.h"
+
+enum class PlayerAction;
 
 class GameState {
     Player player;
     LCG game_rng;
     Coin coin;
     bool coin_exists;
-
-public:
     char *actions;
     ActionStats action_stats;
+
+public:
     GameState(const uint64_t player_seed, const uint64_t game_seed)
         : player(player_seed), game_rng(game_seed), coin(IVec2(0, 0)),
           coin_exists(false),
@@ -34,6 +38,7 @@ public:
 
     [[nodiscard]] bool does_coin_exist() const;
 
+    [[nodiscard]] char* get_actions() const { return actions; }
     [[nodiscard]] ActionStats get_action_stats() const;
 
     void increment_up_action();

@@ -3,7 +3,7 @@
 #include <cassert>
 #include <iostream>
 
-#include "../../application/game/Player.h"
+#include "../../application/game/player/Player.h"
 #include "util/Util.h"
 using std::cout, std::endl;
 

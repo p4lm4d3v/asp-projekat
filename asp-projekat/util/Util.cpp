@@ -55,14 +55,9 @@ std::ifstream Util::read_filename_and_open() {
     std::cout << "Ime fajla: ";
     std::cin.getline(filename, 256);
 
-    std::cout << "Filename: [" << filename << "]\n";
-
     std::ifstream file;
     file.open(filename);
-
-    std::cout << "is_open: " << std::boolalpha
-            << file.is_open() << '\n';
-
+    
     return file;
 }
 

@@ -2,15 +2,17 @@
 
 #include <iostream>
 #include <limits>
-#include <ranges>
 
 #include "game/Game.h"
+#include "compression/FileCompressor.h"
+#include "game/visualization/Visualization.h"
 #include "main-menu/MainMenu.h"
 #include "play-menu/PlayMenu.h"
 #include "util/Util.h"
 using std::cout, std::endl, std::cin;
 
 bool App::running = false;
+Game *App::game = nullptr;
 
 bool App::is_running() {
     return App::running;
@@ -26,17 +28,6 @@ void App::stop() {
     game = nullptr;
     App::running = false;
 }
-
-
-void map(GameParams p, Player &player) {
-    for (auto i = 0; i < p.size; ++i) {
-        for (auto j = 0; j < p.size; ++j) {
-            auto [x, y] = player.get_pos();
-            cout << ((j == x && i == y) ? "@ " : "_ ");
-        }
-        cout << endl;
-    }
-};
 
 void App::run() {
     while (App::is_running()) {
@@ -75,8 +66,9 @@ void App::run() {
                 break;
             }
         }
-        App::credits();
+        Util::clear_console();
     }
+    App::credits();
 }
 
 void App::credits() {
@@ -91,84 +83,137 @@ void App::play() {
     PlayMenu::print();
 
     const GameParams params = PlayMenu::get_input();
-    // ReSharper disable once CppDFAConstantConditions
+
     delete game;
     game = new Game(params.player_generator_seed, params.game_generator_seed);
     game->set_params(params);
     game->simulate();
 
-    Util::clear_console();
-
     cout << endl;
 
-    Player player{0};
+    cout << "Prikazati vizuelizaciju igre? (1 = da, 0 = ne): ";
+    bool visualize_choice = false;
+    std::cin >> visualize_choice;
+    Util::empty_console();
+    Util::clear_console();
 
-    constexpr uint64_t MAX = 150;
-    char progress[MAX + 1];
-
-    for (uint64_t i = 0; i < params.frame_count; ++i) {
-        if (i != params.frame_count - 1)
-            cout << "\033[H";
-        else
-            Util::clear_console();
-
-        map(params, player);
-
-        const double progress_ratio =
-                static_cast<double>(i + 1) / static_cast<double>(params.frame_count);
-
-        const auto filled =
-                static_cast<uint64_t>(progress_ratio * MAX);
-
-        for (uint64_t j = 0; j < MAX; ++j) {
-            progress[j] = j < filled ? '#' : '.';
-        }
-
-        progress[MAX] = '\0';
-
-        const double percentage =
-                Util::percentage_of(i + 1, params.frame_count, 0);
-
-        cout << "\n[" << progress << "] "
-                << percentage << "%\n";
-
-        switch (game->state.actions[i]) {
-            case 'U':
-                if (player.get_pos().y > 0)
-                    player.move_up();
-                break;
-
-            case 'D':
-                if (player.get_pos().y < params.size - 1)
-                    player.move_down();
-                break;
-
-            case 'L':
-                if (player.get_pos().x > 0)
-                    player.move_left();
-                break;
-
-            case 'R':
-                if (player.get_pos().x < params.size - 1)
-                    player.move_right();
-                break;
-
-            default:
-                break;
-        }
+    if (visualize_choice == true) {
+        Visualization visualization;
+        visualization.run(params, game);
     }
+
     game->print_summary();
     Util::pause_console("Simulacija je gotova!\nKliknite bilo koje dugme da nastavite...");
 }
 
 void App::save() {
+    if (game == nullptr) {
+        Util::print_red("Nema aktivne igre za cuvanje!");
+        Util::pause_console();
+        return;
+    }
+
+    Util::empty_console();
+
+    char filename[256];
+    cout << "Ime fajla: ";
+    cin.getline(filename, 256);
+
+    if (cin.fail() || filename[0] == '\0') {
+        cin.clear();
+        Util::empty_console();
+        Util::print_red("Neispravno ime fajla!");
+        Util::pause_console();
+        return;
+    }
+
+    const auto block_size = Util::take_numeric_input<uint64_t>(
+        "Velicina bloka: ", 1, std::numeric_limits<uint64_t>::max()
+    );
+    Util::empty_console();
+
+    const bool saved = compression::FileCompressor::save(
+        filename,
+        game->get_params(),
+        game->get_state()->get_actions(),
+        block_size
+    );
+
+    if (saved)
+        Util::print_green("Igra je uspesno sacuvana!");
+    else
+        Util::print_red("Doslo je do greske prilikom cuvanja igre!");
+
+    Util::pause_console();
 }
 
 void App::load() {
+    Util::empty_console();
+
+    char filename[256];
+    cout << "Ime fajla: ";
+    cin.getline(filename, 256);
+
+    if (cin.fail() || filename[0] == '\0') {
+        cin.clear();
+        Util::empty_console();
+        Util::print_red("Neispravno ime fajla!");
+        Util::pause_console();
+        return;
+    }
+
+    GameParams params{};
+    uint64_t block_size;
+    char *actions = nullptr;
+
+    const bool loaded = compression::FileCompressor::load(
+        filename,
+        params,
+        block_size,
+        actions
+    );
+
+    if (!loaded) {
+        Util::print_red("Doslo je do greske prilikom ucitavanja igre!");
+
+        delete[] actions;
+
+        Util::pause_console();
+        return;
+    }
+
+    // TODO: Create a Game using params and actions.
+
+    Util::print_green("Igra je uspesno ucitana!");
+
+    App::print_loaded_summary(params, block_size);
+
+    delete[] actions;
+
+    Util::pause_console();
 }
 
 void App::continue_rewind() {
 }
 
 void App::analyze() {
+}
+
+void App::print_loaded_summary(const GameParams& params, const uint64_t block_size) {
+    cout << "\n============ INFORMACIJE O FAJLU ============\n\n";
+
+    cout << "Informacije o partiji:\n"
+            << "\tDimenzija table je " << params.size << "x" << params.size << ".\n"
+            << "\tOcekivan broj frejmova je " << params.frame_count << ".\n"
+            << "\tVelicina bloka je " << block_size << ".\n\n";
+
+    cout << "Parametri igre:\n"
+            << "\tVer. ponavljanja akcije (p): "
+            << params.probabilities.repeat_action_probability << ".\n"
+            << "\tVer. deaktivacije (a): "
+            << params.probabilities.deactivation_probability << ".\n"
+            << "\tVer. aktivacije (b): "
+            << params.probabilities.activation_probability << ".";
+
+    cout << "\n\n==============================================\n\n";
 }

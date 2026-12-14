@@ -1,7 +1,7 @@
 #pragma once
 #include <cstdint>
 
-#include "GameState.h"
+#include "game-state/GameState.h"
 #include "GameTypes.h"
 
 struct GameParams {
@@ -16,6 +16,7 @@ struct GameParams {
 
 class Game {
     GameParams params_{};
+    GameState state;
 
     PlayerAction generate_player_action();
 
@@ -36,7 +37,7 @@ class Game {
     void simulate_frame(uint64_t frame);
 
 public:
-    GameState state;
+
     Game(const uint64_t player_seed, const uint64_t game_seed)
         : state(player_seed, game_seed) {
     };
@@ -46,6 +47,9 @@ public:
     Game &operator=(const Game &) = delete;
 
     ~Game() = default;
+
+    const GameState *get_state() const;
+    const GameParams& get_params() const;
 
     void set_params(const GameParams &params);
 
