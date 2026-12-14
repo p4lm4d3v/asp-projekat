@@ -19,7 +19,6 @@ bool App::is_running() {
 }
 
 void App::start() {
-    game = nullptr;
     App::running = true;
 }
 
@@ -33,7 +32,7 @@ void App::run() {
     while (App::is_running()) {
         MainMenu::print();
         const auto option = static_cast<MainMenuOption>(
-            Util::take_numeric_input<int>("Izbor: ", 0, 5)
+            Util::take_numeric_input<int>("Izbor: ", 0, 3)
         );
 
         switch (option) {
@@ -45,16 +44,8 @@ void App::run() {
                 App::play();
                 break;
             }
-            case MainMenuOption::Save: {
-                App::save();
-                break;
-            }
             case MainMenuOption::Load: {
                 App::load();
-                break;
-            }
-            case MainMenuOption::ContinueRewind: {
-                App::continue_rewind();
                 break;
             }
             case MainMenuOption::Analyze: {
@@ -83,6 +74,9 @@ void App::play() {
     PlayMenu::print();
 
     const GameParams params = PlayMenu::get_input();
+    if (!App::is_running()) {
+        return;
+    }
 
     delete game;
     game = new Game(params.player_generator_seed, params.game_generator_seed);
@@ -91,22 +85,38 @@ void App::play() {
 
     cout << endl;
 
-    cout << "Prikazati vizuelizaciju igre? (1 = da, 0 = ne): ";
-    bool visualize_choice = false;
-    std::cin >> visualize_choice;
+    const int visualize_choice = Util::take_numeric_input<int>(
+        "Prikazati vizuelizaciju igre? (1 = da, 0 = ne): ", 0, 1
+    );
     Util::empty_console();
     Util::clear_console();
 
-    if (visualize_choice == true) {
+    if (visualize_choice == 1) {
         Visualization visualization;
         visualization.run(params, game);
     }
 
     game->print_summary();
-    Util::pause_console("Simulacija je gotova!\nKliknite bilo koje dugme da nastavite...");
+
+    cout
+            << "Simulacija je gotova!" << "\n"
+            << "\n"
+            << "================================================" << "\n"
+            << endl;
+
+    const int save_choice = Util::take_numeric_input<int>(
+        "Da li zelite da sacuvate partiju? (1 = da, 0 = ne): ", 0, 1
+    );
+    if (save_choice == 1) {
+        App::save();
+    } else {
+        Util::empty_console();
+    }
 }
 
 void App::save() {
+    cout << endl;
+
     if (game == nullptr) {
         Util::print_red("Nema aktivne igre za cuvanje!");
         Util::pause_console();
@@ -139,10 +149,14 @@ void App::save() {
         block_size
     );
 
+    cout << endl;
+
     if (saved)
         Util::print_green("Igra je uspesno sacuvana!");
     else
         Util::print_red("Doslo je do greske prilikom cuvanja igre!");
+
+    cout << endl;
 
     Util::pause_console();
 }
@@ -193,26 +207,23 @@ void App::load() {
     Util::pause_console();
 }
 
-void App::continue_rewind() {
-}
-
 void App::analyze() {
 }
 
-void App::print_loaded_summary(const GameParams& params, const uint64_t block_size) {
+void App::print_loaded_summary(const GameParams &params, const uint64_t block_size) {
     cout << "\n============ INFORMACIJE O FAJLU ============\n\n";
 
     cout << "Informacije o partiji:\n"
-            << "\tDimenzija table je " << params.size << "x" << params.size << ".\n"
-            << "\tOcekivan broj frejmova je " << params.frame_count << ".\n"
-            << "\tVelicina bloka je " << block_size << ".\n\n";
+            << "	Dimenzija table je " << params.size << "x" << params.size << ".\n"
+            << "	Ocekivan broj frejmova je " << params.frame_count << ".\n"
+            << "	Velicina bloka je " << block_size << ".\n\n";
 
     cout << "Parametri igre:\n"
-            << "\tVer. ponavljanja akcije (p): "
+            << "	Ver. ponavljanja akcije (p): "
             << params.probabilities.repeat_action_probability << ".\n"
-            << "\tVer. deaktivacije (a): "
+            << "	Ver. deaktivacije (a): "
             << params.probabilities.deactivation_probability << ".\n"
-            << "\tVer. aktivacije (b): "
+            << "	Ver. aktivacije (b): "
             << params.probabilities.activation_probability << ".";
 
     cout << "\n\n==============================================\n\n";

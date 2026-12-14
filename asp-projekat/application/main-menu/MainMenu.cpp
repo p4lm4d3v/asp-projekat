@@ -10,11 +10,9 @@ void MainMenu::print() {
             << "================================================" << endl << endl;
 
     cout << "Izaberite jednu od opcija: " << endl
-            << "\t" << "1. Igraj" << endl
-            << "\t" << "2. Sacuvaj" << endl
-            << "\t" << "3. Ucitaj" << endl
-            << "\t" << "4. Premotaj / Nastavi" << endl
-            << "\t" << "5. Analiza" << endl
+            << "	" << "1. Igraj" << endl
+            << "	" << "2. Ucitaj" << endl
+            << "	" << "3. Analiza" << endl
             << endl
-            << "\t" << "0. Izlaz" << endl;
+            << "	" << "0. Izlaz" << endl;
 }

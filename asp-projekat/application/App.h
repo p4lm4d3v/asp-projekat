@@ -16,8 +16,6 @@ class App {
 
     static void load();
 
-    static void continue_rewind();
-
     static void analyze();
 
     static void print_loaded_summary(const GameParams& params, uint64_t block_size);
